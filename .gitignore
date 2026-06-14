@@ -1,0 +1,16 @@
+node_modules/
+dist/
+src-tauri/target/
+.DS_Store
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.wav
+*.wav.part
+*.mp3
+*.m4a
+recordings/
+.env
+.env.*
+!.env.example

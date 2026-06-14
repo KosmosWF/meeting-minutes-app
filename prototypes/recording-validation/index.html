@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="第一阶段最小录音验证界面：用于验证录音状态、控制、设备、片段保存和错误提示。"
+    />
+    <title>录音验证台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="app-header">
+      <a class="brand" href="#" aria-label="录音验证台首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>
+          <strong>录音验证台</strong>
+          <small>第一阶段体验原型</small>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="platform-chip">macOS · 本地模拟</span>
+        <span class="header-divider"></span>
+        <span id="header-segment-duration">每 10 分钟安全保存</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="workspace" aria-label="录音控制">
+        <div class="eyebrow"><span></span>本地录音</div>
+
+        <section class="hero" aria-live="polite">
+          <div id="status-orb" class="status-orb idle" aria-hidden="true">
+            <div class="orb-core">
+              <svg viewBox="0 0 24 24" role="presentation">
+                <path d="M12 3a3.5 3.5 0 0 0-3.5 3.5v5a3.5 3.5 0 1 0 7 0v-5A3.5 3.5 0 0 0 12 3Z" />
+                <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" />
+              </svg>
+            </div>
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+          </div>
+
+          <div class="hero-copy">
+            <p id="status-kicker" class="status-kicker">准备就绪</p>
+            <h1 id="status-title">尚未录音</h1>
+            <p id="status-description" class="status-description">
+              选择录音来源与麦克风，然后开始一次新的录音。
+            </p>
+            <div id="elapsed" class="elapsed" aria-label="有效录音时长">00:00:00</div>
+            <p class="elapsed-label">有效录音时长 · 暂停期间不计时</p>
+          </div>
+        </section>
+
+        <div id="alert" class="alert hidden" role="alert">
+          <span id="alert-icon" class="alert-icon" aria-hidden="true">!</span>
+          <div>
+            <strong id="alert-title"></strong>
+            <p id="alert-body"></p>
+            <p id="alert-preserved" class="alert-preserved"></p>
+          </div>
+        </div>
+
+        <section class="control-panel">
+          <div class="primary-controls" aria-label="录音操作">
+            <button id="primary-action" class="button button-primary" type="button">
+              <span class="button-icon" aria-hidden="true">●</span>
+              <span class="button-label">开始录音</span>
+            </button>
+            <button id="secondary-action" class="button button-secondary hidden" type="button"></button>
+            <button id="stop-action" class="button button-stop hidden" type="button">
+              <span aria-hidden="true">■</span>
+              停止并保存
+            </button>
+          </div>
+          <p id="control-hint" class="control-hint">开始前，请确认已获得参会人员同意。</p>
+        </section>
+
+        <section class="settings-grid" aria-label="录音设置">
+          <fieldset id="source-fieldset" class="setting-card source-card">
+            <legend>
+              <span>录音来源</span>
+              <small>选择需要保存的音频轨道</small>
+            </legend>
+            <label class="source-option">
+              <input type="radio" name="source" value="microphone" checked />
+              <span class="radio-visual"></span>
+              <span class="source-icon" aria-hidden="true">⌁</span>
+              <span>
+                <strong>仅麦克风</strong>
+                <small>适合线下会议或个人记录</small>
+              </span>
+            </label>
+            <label class="source-option">
+              <input type="radio" name="source" value="both" />
+              <span class="radio-visual"></span>
+              <span class="source-icon" aria-hidden="true">⌘</span>
+              <span>
+                <strong>麦克风和电脑声音</strong>
+                <small>分别保存两条原始音轨</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="setting-card device-card">
+            <div class="card-heading">
+              <span>
+                <strong>麦克风设备</strong>
+                <small>当前输入设备与可用状态</small>
+              </span>
+              <span id="device-status" class="availability available"><i></i>可用</span>
+            </div>
+            <label class="select-label" for="device-select">输入设备</label>
+            <div class="select-wrap">
+              <select id="device-select">
+                <option value="macbook">MacBook Air 麦克风（默认）</option>
+                <option value="studio">Studio USB Microphone</option>
+                <option value="none">没有可用的麦克风</option>
+              </select>
+              <span aria-hidden="true">⌄</span>
+            </div>
+            <div class="device-level" aria-label="模拟输入音量">
+              <span>输入音量</span>
+              <div class="level-bars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <b>-18 dB</b>
+            </div>
+            <label class="select-label segment-label" for="segment-duration">分段时长（仅对下一次录音生效）</label>
+            <div class="select-wrap">
+              <select id="segment-duration">
+                <option value="5">5 分钟</option>
+                <option value="10" selected>10 分钟（默认）</option>
+                <option value="15">15 分钟</option>
+                <option value="20">20 分钟</option>
+                <option value="30">30 分钟</option>
+              </select>
+              <span aria-hidden="true">⌄</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="save-card" aria-labelledby="save-title">
+          <div class="save-card-heading">
+            <div class="save-icon" aria-hidden="true">✓</div>
+            <div>
+              <p id="save-title">片段保存状态</p>
+              <strong id="save-summary">等待开始录音</strong>
+            </div>
+            <span id="save-badge" class="save-badge">尚无片段</span>
+          </div>
+          <div class="save-stats">
+            <div>
+              <span>当前 segment_index</span>
+              <strong id="segment-index">—</strong>
+            </div>
+            <div>
+              <span>已保存片段</span>
+              <strong id="segment-count">0</strong>
+            </div>
+            <div>
+              <span>最近安全保存</span>
+              <strong id="last-saved">—</strong>
+            </div>
+            <div class="path-stat">
+              <span>保存位置</span>
+              <strong>App 数据 / recordings / session-••••</strong>
+            </div>
+          </div>
+          <div class="save-footer">
+            <span id="format-summary"><i></i> WAV · PCM 16-bit · 48 kHz · 麦克风单声道</span>
+            <button type="button" class="text-button">打开保存位置 <b aria-hidden="true">↗</b></button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="test-console" aria-label="原型测试控制台">
+        <div class="console-heading">
+          <div>
+            <span class="console-label">TEST CONSOLE</span>
+            <h2>状态验收</h2>
+          </div>
+          <button id="reset-button" class="icon-button" type="button" title="重置原型" aria-label="重置原型">↺</button>
+        </div>
+        <p class="console-intro">模拟 Rust 权威快照，逐一检查界面状态与恢复提示。</p>
+
+        <div class="console-section">
+          <p class="console-section-title">录音状态</p>
+          <div id="state-list" class="state-list"></div>
+        </div>
+
+        <div class="console-section">
+          <p class="console-section-title">故障模拟</p>
+          <div class="scenario-grid">
+            <button type="button" data-scenario="permission">权限未授予</button>
+            <button type="button" data-scenario="device">麦克风断开</button>
+            <button type="button" data-scenario="save">片段保存失败</button>
+            <button type="button" data-scenario="sleep">睡眠后恢复</button>
+            <button type="button" data-scenario="silence">系统声音暂时静音</button>
+          </div>
+        </div>
+
+        <div class="snapshot-card">
+          <div class="snapshot-heading">
+            <span><i></i>最新权威快照</span>
+            <span id="snapshot-time">刚刚</span>
+          </div>
+          <dl>
+            <div><dt>state</dt><dd id="snapshot-state">idle</dd></div>
+            <div><dt>source</dt><dd id="snapshot-source">microphone + system</dd></div>
+            <div><dt>active_tracks</dt><dd id="snapshot-tracks">0 / 2</dd></div>
+            <div><dt>segments_saved</dt><dd id="snapshot-segments">0</dd></div>
+            <div><dt>segment_minutes</dt><dd id="snapshot-duration">10</dd></div>
+          </dl>
+        </div>
+
+        <div class="privacy-note">
+          <span aria-hidden="true">⌾</span>
+          <p><strong>仅用于界面验证</strong>此原型不会访问麦克风、录制声音或写入真实文件。</p>
+        </div>
+      </aside>
+    </main>
+
+    <div id="dialog-backdrop" class="dialog-backdrop hidden">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <span class="dialog-symbol" aria-hidden="true">■</span>
+        <h2 id="dialog-title">停止并保存录音？</h2>
+        <p>停止后不能继续本次录音，但已安全保存的内容不会丢失。</p>
+        <div class="dialog-actions">
+          <button id="dialog-cancel" class="button button-secondary" type="button">继续录音</button>
+          <button id="dialog-confirm" class="button button-stop" type="button">停止并保存</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

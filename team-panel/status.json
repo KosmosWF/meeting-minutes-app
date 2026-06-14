@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-06-13T01:28:00+08:00",
+  "members": {
+    "kosmos": { "status": "working", "label": "统筹单一入口与简洁 UI 收口" },
+    "bohr": { "status": "working", "label": "协调 UI 与重复入口审计" },
+    "sartre": { "status": "working", "label": "只读复核简洁 UI 安全边界" },
+    "hubble": { "status": "idle", "label": "音频现场保留 · 待命" },
+    "halley": { "status": "idle", "label": "安全审计现场保留 · 待命" },
+    "liya": { "status": "working", "label": "简洁录音与转文字 UI 收口" },
+    "steven": { "status": "working", "label": "审计另一个 App 来源" },
+    "iris": { "status": "working", "label": "复审简洁首页审美" }
+  }
+}

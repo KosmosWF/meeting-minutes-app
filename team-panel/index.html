@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 团队</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #111318;
+      color: #f1f3f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 280px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        #111318;
+      background-size: 12px 12px;
+    }
+
+    main {
+      width: min(100%, 420px);
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    header {
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 7px 0 0;
+      color: #9299a8;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .team {
+      display: grid;
+      gap: 10px;
+    }
+
+    .member {
+      --accent: #7c879c;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 11px;
+      border: 1px solid #292e38;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: rgba(27, 30, 37, 0.94);
+    }
+
+    .member[data-status="working"] {
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .member img {
+      width: 58px;
+      height: 58px;
+      border: 2px solid var(--accent);
+      border-radius: 5px;
+      image-rendering: pixelated;
+      background: #0b0d11;
+    }
+
+    .member img.portrait {
+      image-rendering: auto;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .member[data-status="working"] img {
+      animation: working-shake 0.48s steps(2, end) infinite;
+    }
+
+    @keyframes working-shake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1px, 0); }
+      50% { transform: translate(1px, -1px); }
+      75% { transform: translate(0, 1px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .member[data-status="working"] img {
+        animation: none;
+      }
+    }
+
+    .identity {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .role {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      color: #858d9c;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .status::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #626977;
+      content: "";
+    }
+
+    .member[data-status="working"] .status {
+      color: var(--accent);
+    }
+
+    .member[data-status="working"] .status::before {
+      background: var(--accent);
+      box-shadow: 0 0 7px var(--accent);
+    }
+
+    .task {
+      margin: 5px 0 8px;
+      color: #aab0bc;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    a {
+      color: #d9deea;
+      font-size: 11px;
+      text-underline-offset: 3px;
+    }
+
+    .kosmos { --accent: #7185ee; }
+    .bohr { --accent: #55c6b4; }
+    .sartre { --accent: #9b84cc; }
+    .hubble { --accent: #42bfe0; }
+    .halley { --accent: #d36b73; }
+    .liya { --accent: #d8a9e8; }
+    .iris { --accent: #68a8ff; }
+    .steven { --accent: #a7bd73; }
+
+    footer {
+      margin-top: 14px;
+      padding: 10px;
+      border: 1px dashed #313744;
+      border-radius: 7px;
+      color: #858d9c;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AI 项目团队</h1>
+      <p>一组简洁的像素角色，用于快速识别项目成员与职责。</p>
+    </header>
+
+    <section class="team" aria-label="团队成员">
+      <article class="member kosmos" data-agent="kosmos" data-status="working">
+        <img src="avatars/kosmos.svg" alt="Kosmos 像素头像">
+        <div>
+          <div class="identity"><h2>Kosmos</h2><span class="role">项目负责人</span></div>
+          <span class="status">工作中</span>
+          <p class="task">协调团队、管理依赖并完成最终整合与验收。</p>
+          <a href="../docs/00-Agent角色与协作安排.md">查看协作安排</a>
+        </div>
+      </article>
+
+      <article class="member bohr" data-agent="bohr" data-status="idle">
+        <img src="avatars/bohr.svg" alt="Bohr 像素头像">
+        <div>
+          <div class="identity"><h2>Bohr</h2><span class="role">产品经理</span></div>
+          <span class="status">空闲</span>
+          <p class="task">冻结 MVP 范围，维护用户故事与里程碑。</p>
+          <a href="../docs/01-产品与里程碑.md">查看工作文档</a>
+        </div>
+      </article>
+
+      <article class="member sartre" data-agent="sartre" data-status="working">
+        <img src="avatars/sartre.svg" alt="Sartre 像素头像">
+        <div>
+          <div class="identity"><h2>Sartre</h2><span class="role">软件架构</span></div>
+          <span class="status">工作中</span>
+          <p class="task">负责模块边界、技术结构与跨平台方案。</p>
+          <a href="../docs/02-软件架构设计.md">查看工作文档</a>
+        </div>
+      </article>
+
+      <article class="member hubble" data-agent="hubble" data-status="working">
+        <img src="avatars/hubble.svg" alt="Hubble 像素头像">
+        <div>
+          <div class="identity"><h2>Hubble</h2><span class="role">音频工程</span></div>
+          <span class="status">工作中</span>
+          <p class="task">验证 Windows 与 macOS 录音稳定性。</p>
+          <a href="../docs/03-跨平台录音验证方案.md">查看工作文档</a>
+        </div>
+      </article>
+
+      <article class="member halley" data-agent="halley" data-status="working">
+        <img src="avatars/halley.svg" alt="Halley 像素头像">
+        <div>
+          <div class="identity"><h2>Halley</h2><span class="role">AI 安全</span></div>
+          <span class="status">工作中</span>
+          <p class="task">负责 AI 接口、数据恢复与密钥安全。</p>
+          <a href="../docs/04-AI接口数据与安全设计.md">查看工作文档</a>
+        </div>
+      </article>
+
+      <article class="member liya" data-agent="liya" data-status="idle">
+        <img class="portrait" src="avatars/liya.png" alt="Liya 高清虚拟头像">
+        <div>
+          <div class="identity"><h2>Liya</h2><span class="role">高级前端</span></div>
+          <span class="status">入职休息中</span>
+          <p class="task">负责顶级页面体验、可访问性、状态合同与验收测试。</p>
+          <a href="../docs/05-界面与测试方案.md">查看工作文档</a>
+        </div>
+      </article>
+
+      <article class="member steven" data-agent="steven" data-status="idle">
+        <img src="avatars/steven.svg" alt="Steven 像素头像">
+        <div>
+          <div class="identity"><h2>Steven</h2><span class="role">后勤管理</span></div>
+          <span class="status">休息中</span>
+          <p class="task">关注团队状态、资源消耗与工作节奏，协助成员及时休整。</p>
+          <a href="../docs/00-Agent角色与协作安排.md">查看协作安排</a>
+        </div>
+      </article>
+
+      <article class="member iris" data-agent="iris" data-status="working">
+        <img src="avatars/iris.svg" alt="Iris 像素头像">
+        <div>
+          <div class="identity"><h2>Iris</h2><span class="role">UI 审美负责人</span></div>
+          <span class="status">审美调研中</span>
+          <p class="task">冻结蓝色视觉方向，审阅界面质感与录音关键操作。</p>
+          <a href="../docs/05-界面与测试方案.md">查看工作文档</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      每位成员拥有独立工作对话；此面板用于展示角色形象与职责。
+    </footer>
+  </main>
+  <script>
+    async function refreshStatus() {
+      try {
+        const response = await fetch(`status.json?t=${Date.now()}`, { cache: "no-store" });
+        const data = await response.json();
+
+        for (const [agent, state] of Object.entries(data.members)) {
+          const member = document.querySelector(`[data-agent="${agent}"]`);
+          if (!member) continue;
+
+          member.dataset.status = state.status;
+          member.querySelector(".status").textContent = state.label;
+        }
+      } catch {
+        // Keep the most recently displayed state when the local status file is unavailable.
+      }
+    }
+
+    refreshStatus();
+    setInterval(refreshStatus, 3000);
+  </script>
+</body>
+</html>
